@@ -4,11 +4,12 @@ from selenium.webdriver.remote.webdriver import WebDriver
 
 from locators import DeskLocators as DL
 from data import REGISTERED_USER
+from config import BASE_URL
 
 
 class TestLogout:
-    def test_logout(self, driver: WebDriver, base_url):
-        driver.get(base_url)
+    def test_logout(self, driver: WebDriver):
+        driver.get(BASE_URL)
         wait = WebDriverWait(driver, 5)
         
         wait.until(EC.element_to_be_clickable(DL.HEADER_BUTTON_REGISTRATION)).click()

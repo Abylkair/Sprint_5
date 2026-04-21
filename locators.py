@@ -34,6 +34,9 @@ class DeskLocators:
     CREATE_BUTTON_PUBLISH = By.XPATH, ".//button[@type='submit' and text()='Опубликовать']"
 
     PROFILE_CARD_DESCRIPTION_LAST = By.XPATH, "(.//div[@class='card']/div[@class='description'])[last()]"
+    PROFILE_CARD_DESCRIPTION_FIRST = By.XPATH, "(.//div[@class='card']/div[@class='description'])[1]"
+    PROFILE_CARD = By.XPATH, ".//div[@class='card']"
+    PROFILE_CARD_FIRST = By.XPATH, "(.//div[@class='card'])[1]"
     PROFILE_CARD_NAME = By.XPATH, ".//div[@class='about']/h2"
     PROFILE_CARD_CITY = By.XPATH, ".//div[@class='about']/h3"
     PROFILE_CARD_PRICE = By.XPATH, ".//div[@class='price']/h2"
@@ -41,3 +44,6 @@ class DeskLocators:
     PROFILE_CARD_BUTTON_NEXT = By.XPATH, ".//button[@class='arrowButton arrowButton--right undefined']"
 
     HOMEPAGE = By.XPATH, ".//div[contains(@class, 'homePage_homepageStyle')]"
+
+    SUCCESS_MESSAGE = By.XPATH, ".//div[contains(text(), 'Объявление опубликовано')]"
+    ERROR_MESSAGE_POPUP = By.XPATH, ".//div[contains(text(), 'ошибка') or contains(text(), 'Gateway')]"

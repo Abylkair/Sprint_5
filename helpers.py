@@ -3,23 +3,14 @@ import string
 
 def generate_unique_email():
     """Генерирует уникальный email для регистрации"""
-    random_string = ''.join(random.choices(string.ascii_lowercase + string.digits, k=10))
-    return f"test_{random_string}@example.com"
+    username = ''.join(random.choices(string.ascii_lowercase, k=10))
+    domain = random.choice(["example.com", "yandex.ru", "test.com"])
+    return f"{username}@{domain}"
 
-def get_existing_user():
-    """Возвращает данные уже существующего пользователя"""
-    # ЗАМЕНИ НА РЕАЛЬНЫЕ ДАННЫЕ ПОЛЬЗОВАТЕЛЯ
+def generate_ad_data():
+    """Генерирует случайные данные для объявления"""
     return {
-        "email": "existing_user@example.com",
-        "password": "123456"
-    }
-
-def get_ad_data():
-    """Данные для создания объявления"""
-    return {
-        "title": "Тестовый товар",
+        "name": f"Тестовый товар {random.randint(1, 999)}",
         "description": "Отличное состояние, почти новый",
-        "price": "1500",
-        "category": "Электроника",
-        "city": "Москва"
+        "price": random.randint(100, 10000)
     }

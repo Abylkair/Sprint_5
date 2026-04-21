@@ -3,12 +3,13 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as ec
 
 from locators import DeskLocators as DL
-from data import REGISTERED_USER
+from data import REGISTERED_USER, MESSAGES
+from config import BASE_URL
 
 
 class TestLogin:
-    def test_login_existing_credentials(self, driver: WebDriver, base_url):
-        driver.get(base_url)
+    def test_login_existing_credentials(self, driver: WebDriver):
+        driver.get(BASE_URL)
 
         WebDriverWait(driver, 5).until(ec.element_to_be_clickable(DL.HEADER_BUTTON_REGISTRATION)).click()
         
@@ -22,4 +23,4 @@ class TestLogin:
         WebDriverWait(driver, 5).until(ec.visibility_of_element_located(DL.HEADER_USER_AVATAR))
         
         assert driver.find_element(*DL.HEADER_USER_AVATAR).is_displayed()
-        assert driver.find_element(*DL.HEADER_USER_NAME).text == 'User.'
+        assert driver.find_element(*DL.HEADER_USER_NAME).text == MESSAGES['USER_NAME']

@@ -1,5 +1,5 @@
 REGISTERED_USER = {
-    'email': 'peter.parker@dailybugle.com',
+    'email': 'peter.parker@gmail.com',
     'password': 'spider123'
 }
 
@@ -16,3 +16,10 @@ INVALID_EMAILS = [
     'gwen@stacy..com',                    # Две точки подряд
     ' @ . '                               # Только пробелы и точки
 ]
+
+
+MESSAGES = {
+    'UNAUTHORIZED_CREATE_AD': 'Чтобы разместить объявление, авторизуйтесь',
+    'ERROR_MESSAGE': 'Ошибка',
+    'USER_NAME': 'User.'
+}
